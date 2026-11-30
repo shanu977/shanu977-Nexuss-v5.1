@@ -14,10 +14,20 @@ import { getErrorMessage } from "@/utils";
 import UsageDashboard from "@/components/UsageDashboard";
 import AccountPanel from "@/components/AccountPanel";
 import ModelsSettings from "@/components/ModelsSettings";
+import IntegrationsPanel from "@/components/IntegrationsPanel";
 
 type ApiKeyProvider = "groq" | "gemini" | "openrouter";
 
-export type SettingsTab = "general" | "account" | "keys" | "models" | "usage";
+export type SettingsTab = "general" | "account" | "keys" | "models" | "usage" | "integrations";
+
+export const SETTINGS_TABS: SettingsTab[] = [
+  "general",
+  "account",
+  "keys",
+  "models",
+  "usage",
+  "integrations"
+];
 
 const KEY_FIELDS: ApiKeyProvider[] = ["groq", "gemini", "openrouter"];
 
@@ -234,6 +244,17 @@ export default function SettingsContent({ initialTab = "general" }: SettingsCont
         >
           Usage
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("integrations")}
+          className={`flex-1 rounded-lg py-1.5 font-mono text-[11px] font-medium transition-all ${
+            activeTab === "integrations"
+              ? "bg-card text-foreground border border-border shadow-xs"
+              : "text-muted-foreground hover:text-foreground"
+          }`}
+        >
+          Integrations
+        </button>
       </div>
 
       {/* TAB 1: PREFERENCES */}
@@ -419,6 +440,9 @@ export default function SettingsContent({ initialTab = "general" }: SettingsCont
           <UsageDashboard />
         </section>
       )}
+
+      {/* TAB 4: SHARED INTEGRATION FOUNDATION */}
+      {activeTab === "integrations" && <IntegrationsPanel />}
     </div>
   );
 }

@@ -298,8 +298,9 @@ def test_migration_upgrade_and_downgrade(tmp_path):
             inspector = inspect(engine)
             tables = set(inspector.get_table_names())
             assert {"usage_records", "feedback", "app_settings", "audit_log"} <= tables
-            # Head revision: the temporary deletion-job state table.
             assert "account_deletions" in tables
+            # Head revision: the shared Phase A integration foundation tables.
+            assert {"integration_connections", "integration_executions"} <= tables
 
             user_cols = {c["name"] for c in inspector.get_columns("users")}
             assert "status" in user_cols
@@ -313,8 +314,18 @@ def test_migration_upgrade_and_downgrade(tmp_path):
 
             inspector = inspect(engine)
             tables_after = set(inspector.get_table_names())
+            assert "integration_connections" not in tables_after
+            assert "integration_executions" not in tables_after
+            assert "account_deletions" in tables_after
+            assert "usage_records" in tables_after
+
+            command.downgrade(cfg, "-1")
+
+            inspector = inspect(engine)
+            tables_after = set(inspector.get_table_names())
             assert "account_deletions" not in tables_after
             assert "usage_records" in tables_after
+            assert "audit_log" in tables_after
 
             command.downgrade(cfg, "-1")
 

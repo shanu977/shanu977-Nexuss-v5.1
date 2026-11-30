@@ -310,3 +310,109 @@ class AuditLog(Base):
     created_at = Column(BigInteger, nullable=False, default=utc_now_ms, index=True)
 
     admin_user = relationship("User", back_populates="audit_logs")
+
+
+class IntegrationConnection(Base):
+    """Shared Nexuss Lab connection record for a SaaS integration.
+
+    Native API Plugin OAuth flows write to this table through the shared token
+    layer. Tokens are stored only as Fernet ciphertext produced by
+    ``key_crypto`` and are never returned to the frontend.
+    """
+
+    __tablename__ = "integration_connections"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "provider",
+            "workspace_id",
+            name="uq_integration_connection_owner",
+        ),
+    )
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(
+        String, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    workspace_id = Column(
+        String, nullable=False, default="default", server_default="default", index=True
+    )
+    provider = Column(String, nullable=False, index=True)
+    # native_api | mcp — both are handled by the same shared registry/engine.
+    method = Column(
+        String, nullable=False, default="native_api", server_default="native_api"
+    )
+    # disconnected | active | needs_reauth | error
+    status = Column(
+        String, nullable=False, default="disconnected", server_default="disconnected", index=True
+    )
+    encrypted_access_token = Column(Text, nullable=True)
+    encrypted_refresh_token = Column(Text, nullable=True)
+    token_expires_at = Column(BigInteger, nullable=True)
+    scopes = Column(Text, nullable=True)
+    account_identifier = Column(String, nullable=True)
+    created_at = Column(BigInteger, nullable=False, default=utc_now_ms)
+    updated_at = Column(
+        BigInteger, nullable=False, default=utc_now_ms, index=True
+    )
+
+    user = relationship("User")
+
+
+class IntegrationExecution(Base):
+    """One execution of a registered tool, including its approval lifecycle.
+
+    This is the single execution/history record used by both Native API Plugin
+    tools and MCP-discovered tools. A consequential tool creates a
+    ``pending_approval`` row; no provider call is dispatched until an explicit
+    approval updates ``approval_status`` to ``approved``.
+    """
+
+    __tablename__ = "integration_executions"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "workspace_id",
+            "idempotency_key",
+            name="uq_integration_exec_idem",
+        ),
+    )
+
+    id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
+    user_id = Column(
+        String, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    workspace_id = Column(
+        String, nullable=False, default="default", server_default="default", index=True
+    )
+    provider = Column(String, nullable=False, index=True)
+    tool_id = Column(String, nullable=False, index=True)
+    # native_api | mcp
+    method = Column(
+        String, nullable=False, default="native_api", server_default="native_api"
+    )
+    # pending | pending_approval | running | succeeded | failed | rejected | cancelled
+    status = Column(String, nullable=False, default="pending", server_default="pending", index=True)
+    # not_required | pending | approved | rejected
+    approval_status = Column(
+        String,
+        nullable=False,
+        default="not_required",
+        server_default="not_required",
+        index=True,
+    )
+    idempotency_key = Column(String, nullable=True, index=True)
+    # JSON text containing only safe metadata (keys/types/hash), never raw content.
+    input_metadata = Column(Text, nullable=True)
+    # Validated input is Fernet-encrypted so approval/retry can occur without
+    # storing raw message/file content in the database.
+    encrypted_input = Column(Text, nullable=True)
+    output_metadata = Column(Text, nullable=True)
+    error_code = Column(String, nullable=True)
+    error_detail = Column(String, nullable=True)
+    approved_by = Column(String, nullable=True)
+    approved_at = Column(BigInteger, nullable=True)
+    created_at = Column(BigInteger, nullable=False, default=utc_now_ms, index=True)
+    updated_at = Column(BigInteger, nullable=False, default=utc_now_ms)
+
+    user = relationship("User")
