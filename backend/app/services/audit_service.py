@@ -89,3 +89,42 @@ def record_admin_action(
     )
     db.commit()
     return entry
+
+
+def add_integration_action(
+    db: Session,
+    user: User,
+    action: str,
+    *,
+    target_type: str | None = None,
+    target_id: str | None = None,
+    details=None,
+    ip_address: str | None = None,
+) -> AuditLog:
+    """Stage an integration audit row on the caller's session.
+
+    Reuses the existing ``audit_log`` table. ``details`` must contain only
+    non-sensitive metadata (tool IDs, statuses, error codes); never tokens,
+    API keys, message bodies, or file contents.
+    """
+    return add_admin_action(
+        db,
+        user,
+        action,
+        target_type=target_type,
+        target_id=target_id,
+        details=details,
+        ip_address=ip_address,
+    )
+
+
+def record_integration_action(
+    db: Session,
+    user: User,
+    action: str,
+    **kwargs,
+) -> AuditLog:
+    """Stage and immediately commit an integration audit row."""
+    entry = add_integration_action(db, user, action, **kwargs)
+    db.commit()
+    return entry

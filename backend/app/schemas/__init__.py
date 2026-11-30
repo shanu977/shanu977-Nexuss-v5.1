@@ -6,6 +6,23 @@ from .sync import (
     SyncPullResponse,
 )
 from .settings import UserSettingsOut, UserSettingsUpdate
+from .integration import (
+    ConnectionListOut,
+    ConnectionOut,
+    DecisionOut,
+    DecisionRequest,
+    ExecutionListOut,
+    ExecutionOut,
+    ExecutionRequest,
+    GmailStatusOut,
+    GoogleDriveConnectionStatus,
+    GoogleDriveStatusOut,
+    GoogleSheetsStatusOut,
+    OAuthStartOut,
+    OutlookStatusOut,
+    ToolListOut,
+    ToolOut,
+)
 
 __all__ = [
     "ConversationSync",
@@ -15,4 +32,19 @@ __all__ = [
     "SyncPullResponse",
     "UserSettingsOut",
     "UserSettingsUpdate",
+    "ToolOut",
+    "ToolListOut",
+    "ExecutionRequest",
+    "ExecutionOut",
+    "ExecutionListOut",
+    "DecisionRequest",
+    "DecisionOut",
+    "ConnectionOut",
+    "ConnectionListOut",
+    "OAuthStartOut",
+    "GoogleDriveStatusOut",
+    "GoogleSheetsStatusOut",
+    "GmailStatusOut",
+    "OutlookStatusOut",
+    "GoogleDriveConnectionStatus",
 ]

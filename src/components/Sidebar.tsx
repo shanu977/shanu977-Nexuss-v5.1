@@ -7,6 +7,7 @@ import { useWorkspaceStore } from "@/workspace/store";
 import RenameModal from "@/components/RenameModal";
 import DeleteModal from "@/components/DeleteModal";
 import Settings, { SettingsTab } from "@/components/Settings";
+import { SETTINGS_TABS } from "@/components/SettingsContent";
 import SidebarNavigation from "@/components/SidebarNavigation";
 import RecentChats from "@/components/RecentChats";
 import UserProfile from "@/components/UserProfile";
@@ -46,6 +47,16 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     setSettingsTab(tab);
     setSettingsOpen(true);
   };
+
+  // OAuth callbacks land on /settings?tab=... (rewritten to the root shell).
+  // Settings is a modal here, so open it from the query on load and refresh.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    if (requested && SETTINGS_TABS.includes(requested as SettingsTab)) {
+      setSettingsTab(requested as SettingsTab);
+      setSettingsOpen(true);
+    }
+  }, []);
 
   // Debounced conversation search.
   useEffect(() => {

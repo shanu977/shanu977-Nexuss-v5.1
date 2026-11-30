@@ -118,6 +118,53 @@ class Settings(BaseSettings):
         ),
     )
 
+    # Google Drive Native API Plugin (Phase B).
+    # Placeholders only: no real OAuth client credentials are committed and no
+    # environment variable is modified by the implementation. Configure these
+    # in the deployment environment with a Google Cloud OAuth client whose
+    # authorized redirect URI exactly matches google_drive_redirect_uri.
+    google_drive_client_id: str = Field(
+        default="", validation_alias="GOOGLE_DRIVE_CLIENT_ID"
+    )
+    google_drive_client_secret: str = Field(
+        default="", validation_alias="GOOGLE_DRIVE_CLIENT_SECRET"
+    )
+    google_drive_redirect_uri: str = Field(
+        default="", validation_alias="GOOGLE_DRIVE_REDIRECT_URI"
+    )
+    google_drive_frontend_redirect: str = Field(
+        default="https://www.nexuss.in/settings?tab=integrations",
+        validation_alias="GOOGLE_DRIVE_FRONTEND_REDIRECT",
+    )
+    # Optional comma/space separated override. The plugin refuses broad
+    # `drive` access and always requires metadata.readonly + a content scope.
+    google_drive_scopes: str = Field(
+        default="", validation_alias="GOOGLE_DRIVE_SCOPES"
+    )
+
+    # Microsoft Outlook Native API Plugin (Phase E).
+    # Placeholders only: no real OAuth client credentials are committed and no
+    # environment variable is modified by the implementation. Configure a
+    # Microsoft Entra app whose redirect URI exactly matches
+    # microsoft_outlook_redirect_uri. Scopes are intentionally not configurable
+    # so a deployment cannot silently broaden mailbox access.
+    microsoft_outlook_client_id: str = Field(
+        default="", validation_alias="MICROSOFT_OUTLOOK_CLIENT_ID"
+    )
+    microsoft_outlook_client_secret: str = Field(
+        default="", validation_alias="MICROSOFT_OUTLOOK_CLIENT_SECRET"
+    )
+    microsoft_outlook_tenant_id: str = Field(
+        default="common", validation_alias="MICROSOFT_OUTLOOK_TENANT_ID"
+    )
+    microsoft_outlook_redirect_uri: str = Field(
+        default="", validation_alias="MICROSOFT_OUTLOOK_REDIRECT_URI"
+    )
+    microsoft_outlook_frontend_redirect: str = Field(
+        default="https://www.nexuss.in/settings?tab=integrations",
+        validation_alias="MICROSOFT_OUTLOOK_FRONTEND_REDIRECT",
+    )
+
     @field_validator("cors_origins", mode="before")
     @classmethod
     def cors_origins_to_string(cls, v):

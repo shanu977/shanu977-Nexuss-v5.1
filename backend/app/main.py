@@ -25,10 +25,15 @@ from .routes import (
     auth,
     chat,
     conversations,
+    google_drive_oauth,
+    google_gmail_oauth,
+    google_sheets_oauth,
+    integrations,
+    microsoft_outlook_oauth,
     settings as settings_router,
     sync,
 )
-from .services import firebase_service
+from .services import firebase_service, gmail, google_drive, google_sheets, outlook
 from .services.account_deletion import deletion_loop
 from .services.cleanup import cleanup_loop
 from .services.db_health import check_and_log
@@ -71,6 +76,13 @@ async def lifespan(app: FastAPI):
     if not is_test:
         task = asyncio.create_task(cleanup_loop())
         deletion_task = asyncio.create_task(deletion_loop())
+    # Deterministic, idempotent registration in the one shared registry.
+    # The registry is in-memory; connections and history remain in the DB, so
+    # tools are re-published on every process start without duplication.
+    google_drive.register_google_drive_tools()
+    google_sheets.register_google_sheets_tools()
+    gmail.register_gmail_tools()
+    outlook.register_outlook_tools()
     logger.info("Backend started")
     yield
     if task is not None:
@@ -125,6 +137,11 @@ app.include_router(settings_router.router)
 app.include_router(api_keys.router)
 app.include_router(chat.router)
 app.include_router(conversations.router)
+app.include_router(integrations.router)
+app.include_router(google_drive_oauth.router)
+app.include_router(google_sheets_oauth.router)
+app.include_router(google_gmail_oauth.router)
+app.include_router(microsoft_outlook_oauth.router)
 
 
 @app.exception_handler(HTTPException)
