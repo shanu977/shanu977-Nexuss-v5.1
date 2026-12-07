@@ -212,6 +212,12 @@ export default function AccountPanel() {
             <DownloadIcon className="h-3.5 w-3.5" />
             {exporting ? "Preparing…" : "Export my data"}
           </button>
+          <a
+            href="/privacy-policy"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-background px-3 py-1 text-xs font-medium text-foreground hover:bg-muted transition-colors cursor-pointer"
+          >
+            Read Privacy Policy
+          </a>
           {exportMessage && (
             <span
               className={`text-[11px] ${

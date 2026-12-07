@@ -508,6 +508,10 @@ export default function RegisterView({
               </svg>
               Continue with Google
             </button>
+            <p className="mt-3 text-center text-[11px] text-gray-500">
+              By continuing, you allow Nexuss to receive your basic Google profile (name, email, photo) for account creation and personalization. No Gmail, Drive, or Calendar access.{" "}
+              <a href="/privacy-policy#google-user-data" className="text-blue-500 hover:underline">Learn more</a>
+            </p>
           </>
         )}
 
