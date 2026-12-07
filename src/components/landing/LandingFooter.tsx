@@ -106,15 +106,15 @@ export default function LandingFooter({ onNavigateAuth }: LandingFooterProps) {
         </div>
       </div>
 
-      {/* Bottom Footer */}
+        {/* Bottom Footer */}
       <div className="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
         <div>
           © 2026 NEXUSS. All rights reserved.
         </div>
         <div className="flex items-center gap-6">
-          <span className="hover:text-neutral-400 cursor-pointer">Privacy Policy</span>
-          <span className="hover:text-neutral-400 cursor-pointer">Terms of Service</span>
-          <span className="hover:text-neutral-400 cursor-pointer">Security Policy</span>
+          <a href="/privacy-policy" className="hover:text-neutral-400 transition-colors">Privacy Policy</a>
+          <a href="/terms" className="hover:text-neutral-400 transition-colors">Terms of Service</a>
+          <a href="/security" className="hover:text-neutral-400 transition-colors">Security Policy</a>
         </div>
       </div>
     </footer>
