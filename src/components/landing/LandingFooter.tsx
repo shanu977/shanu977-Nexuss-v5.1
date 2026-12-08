@@ -113,7 +113,7 @@ export default function LandingFooter({ onNavigateAuth }: LandingFooterProps) {
         </div>
         <div className="flex items-center gap-6">
           <a href="/privacy-policy" className="hover:text-neutral-400 transition-colors">Privacy Policy</a>
-          <a href="/terms" className="hover:text-neutral-400 transition-colors">Terms of Service</a>
+          <a href="/terms-of-service" className="hover:text-neutral-400 transition-colors">Terms of Service</a>
           <a href="/security" className="hover:text-neutral-400 transition-colors">Security Policy</a>
         </div>
       </div>

@@ -58,6 +58,7 @@ export default function PrivacyPolicyPage({ params, searchParams }: PrivacyPolic
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/\*\*(.+?)\*\*/g, "<strong class='text-white'>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
       .replace(/`(.+?)`/g, "<code class='font-mono bg-neutral-800 text-white px-1 rounded'>$1</code>")
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-primary hover:underline">$1</a>');
 
@@ -153,6 +154,7 @@ export default function PrivacyPolicyPage({ params, searchParams }: PrivacyPolic
             <nav className="hidden md:flex items-center gap-6 text-sm">
               <a href="/" className="text-neutral-400 hover:text-white transition-colors">Home</a>
               <a href="#privacy-policy" className="text-primary font-medium">Privacy Policy</a>
+              <a href="/terms-of-service" className="text-neutral-400 hover:text-white transition-colors">Terms of Service</a>
             </nav>
           </div>
         </div>
@@ -240,7 +242,7 @@ export default function PrivacyPolicyPage({ params, searchParams }: PrivacyPolic
             <ul className="space-y-2 text-neutral-400 text-xs">
               <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
               <li><a href="/privacy-policy" className="hover:text-white transition-colors font-medium">Privacy Policy</a></li>
-              <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
+              <li><a href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</a></li>
               <li><a href="/security" className="hover:text-white transition-colors">Security</a></li>
             </ul>
           </div>
@@ -268,7 +270,7 @@ export default function PrivacyPolicyPage({ params, searchParams }: PrivacyPolic
           <div>© 2026 NEXUSS. All rights reserved.</div>
           <div className="flex items-center gap-6">
             <a href="/privacy-policy" className="hover:text-neutral-400 transition-colors">Privacy Policy</a>
-            <a href="/terms" className="hover:text-neutral-400 transition-colors">Terms of Service</a>
+            <a href="/terms-of-service" className="hover:text-neutral-400 transition-colors">Terms of Service</a>
             <a href="/security" className="hover:text-neutral-400 transition-colors">Security Policy</a>
             <a href="mailto:pillishanu5@gmail.com" className="hover:text-neutral-400 transition-colors">Contact</a>
           </div>
